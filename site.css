@@ -6,6 +6,7 @@
 :root{color-scheme:dark;--bg:#0b0a1a;--card:#15132e;--ink:#f2f3ff;--soft:#b9bee3;--line:#ffffff1f;--a:#8b6bff;--b:#ff5ca8}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}a{color:#c9b6ff}h1,h2,h3{font-family:Fredoka,Manrope,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(38px,5.4vw,64px);font-weight:600}h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;margin-bottom:24px}h3{font-size:21px;font-weight:600}
+:lang(tr) :is(h1,h2,h3,figcaption b,.discord b),:lang(ru) :is(h1,h2,h3,figcaption b,.discord b){font-family:Manrope,system-ui,sans-serif;font-weight:750;letter-spacing:-.01em}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}main>section{padding-block:clamp(44px,6vw,84px)}.top{padding-bottom:0!important}.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:18px 0 0}.note{color:var(--soft);font-size:14px}
 header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px 26px;padding:12px max(20px,calc(50vw - 590px));background:#0b0a1af2;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}
 nav{display:flex;gap:4px}nav a{padding:10px 14px;border-radius:10px;color:var(--soft);text-decoration:none;font-weight:700;font-size:15px}nav a:hover,nav a[aria-current]{background:#ffffff14;color:#fff}.right{margin-left:auto;display:flex;align-items:center;gap:10px}
