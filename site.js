@@ -3,10 +3,11 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorA
 addEventListener('load',()=>document.querySelectorAll('img[data-src]').forEach(i=>i.src=i.dataset.src));
 {
   const s=document.querySelector('#lang'),get=()=>{try{return localStorage.getItem('slowers.lang')}catch(e){return null}};
-  const set=l=>{if(!T[l])l='en';document.documentElement.lang=l;s.value=l;document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v!==undefined)e.textContent=v});};
-  s.onchange=()=>{try{localStorage.setItem('slowers.lang',s.value)}catch(e){}set(s.value)};
+  const set=l=>{if(!T[l])l='en';document.documentElement.lang=l;const c=s.querySelector('[data-l='+l+']');s.querySelectorAll('[data-l]').forEach(b=>b.toggleAttribute('aria-current',b===c));s.querySelector('summary img').src=c.querySelector('img').src;s.querySelector('summary span').textContent=c.textContent;document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v!==undefined)e.textContent=v});};
+  let pick=set;s.onclick=e=>{const b=e.target.closest('button');if(!b)return;s.open=false;s.querySelector('summary').focus();try{localStorage.setItem('slowers.lang',b.dataset.l)}catch(e){}pick(b.dataset.l)};
+  document.addEventListener('click',e=>{if(!s.contains(e.target))s.open=false});s.addEventListener('keydown',e=>{if(e.key==='Escape'){s.open=false;s.querySelector('summary').focus()}});s.addEventListener('focusout',e=>{if(e.relatedTarget&&!s.contains(e.relatedTarget))s.open=false});
   const own=document.documentElement.dataset.l;
-  if(own){set(own);s.onchange=()=>{try{localStorage.setItem('slowers.lang',s.value)}catch(e){}location.href=(s.value=='en'?'../':'../'+s.value+'/')+(location.pathname.split('/').pop()||'')}}
+  if(own){set(own);pick=l=>{location.href=(l=='en'?'../':'../'+l+'/')+(location.pathname.split('/').pop()||'')}}
   else set(get()||(navigator.languages||[navigator.language||'en']).map(x=>{const c=x.split('-')[0].toLowerCase();return c=='fil'?'tl':c}).find(x=>T[x])||'en');
   const box=document.querySelector('#slides');
   if(box){
