@@ -30,3 +30,15 @@ addEventListener('load',()=>document.querySelectorAll('img[data-src]').forEach(i
   }
 }
 
+
+// Counts visits without cookies: only page, language, the website you came from, and clicks on Download, Discord, email and the gifts. See the privacy notice.
+try{const me=()=>{try{return localStorage.getItem('slowers.me')}catch(e){return null}};
+if((location.hostname==='tikslowers.com'||window.SLOWERS_TEST)&&!navigator.globalPrivacyControl&&!navigator.webdriver&&!me()){
+  const f=location.pathname.split('/').pop().replace('.html',''),p=!f||f==='index'?'home':['games','plans','guide','terms','privacy','refunds'].includes(f)?f:'other';let r='';try{const q=new URLSearchParams(location.search).get('from');r=q||(document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'');if(r===location.hostname)r=''}catch(e){}
+  const send=(k,s='')=>fetch((window.SLOWERS_TEST||'https://ltfihxxbudwdfrepsknw.supabase.co')+'/rest/v1/rpc/site_hit',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_4-FgeCSIRNo9XAxRHRIYXw_GW0dio-z','content-type':'application/json'},body:JSON.stringify({p_kind:k,p_page:p,p_lang:document.documentElement.lang||'en',p_ref:r,p_spot:s})}).catch(()=>{});
+  let on=false;const view=()=>{on=true;send('view')};setTimeout(view,500);setTimeout(()=>{if(on&&!document.hidden)send('ping')},11000);setInterval(()=>{if(on&&!document.hidden)send('ping')},30000);
+  addEventListener('pagehide',()=>{if(on)send('leave')});addEventListener('pageshow',e=>{if(e.persisted&&on)send('ping')});
+  document.addEventListener('visibilitychange',()=>{if(on&&!document.hidden)send('ping')});
+  document.addEventListener('click',e=>{const g=e.target.closest('.send button');if(g){send('gift',[...g.childNodes].filter(n=>n.nodeType===3).map(n=>n.nodeValue.trim()).join(''));return}
+    const a=e.target.closest('a[href]');if(!a)return;const k=a.href.includes('discord.gg')?'discord':/Slowers-Setup/.test(a.href)?'download':a.href.startsWith('mailto:')?'mail':'';if(k)send(k,a.closest('header')?'header':a.closest('footer')?'footer':a.closest('#install')?'install':a.closest('.pro')?'pro':a.closest('.plans')?'one':a.closest('.home')?'top':'page')},true);
+}}catch(e){}
